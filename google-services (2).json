@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "887420506980",
+    "project_id": "kaamconnect-64e0a",
+    "storage_bucket": "kaamconnect-64e0a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:887420506980:android:815fe6a28b621aa0586071",
+        "android_client_info": {
+          "package_name": "com.kaamconnect.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB8O6QnWy5F103E1yp7bXUSqqBuJSq4LvA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
