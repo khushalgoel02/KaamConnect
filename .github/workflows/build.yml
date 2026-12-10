@@ -18,7 +18,7 @@ jobs:
 
       - name: Unzip all zip files
         run: |
-          for z in $(ls ./*.zip | sort); do
+          for z in ./*.zip; do
             echo "Opening $z"
             unzip -q -o "$z"
           done
