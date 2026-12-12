@@ -1,7 +1,11 @@
 name: Build release APK
 
+# Sirf haath se chalta hai: Actions -> Build release APK -> Run workflow
 on:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   release:
@@ -52,3 +56,12 @@ jobs:
             kaamconnect-phase1/app/build/outputs/apk/release/*.apk
             kaamconnect-phase1/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
+
+      - name: Latest APK ko download link par rakho (GitHub Release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK=$(ls kaamconnect-phase1/app/build/outputs/apk/release/*.apk | head -1)
+          cp "$APK" KaamSetu.apk
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Latest KaamSetu APK" --notes "Sabse naya KaamSetu APK" --latest
+          gh release upload latest KaamSetu.apk --clobber
